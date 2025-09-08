@@ -51,7 +51,7 @@ This wiki contains all the documentation you need to start working with this tem
 | [Development Standards](https://github.com/omgg-dev/template-game/wiki/Development-Standard) | Coding conventions, Pull Request templates, and issue guidelines. |
 | [Creating a New Game](https://github.com/omgg-dev/template-game/wiki/Creating-a-New-Game) | Step-by-step guide to start a new package from this template. |
 | [CI/CD Workflows](https://github.com/omgg-dev/template-game/wiki/CI-CD-Workflows) | How package building and exporting work. |
-| [Package Structure](https://github.com/omgg-dev/template-game/wiki/Package-Structure) | Explanation of the Unity package layout used in this template. |
+| [Game Structure](https://github.com/omgg-dev/template-game/wiki/Game-Structure) | Explanation of the Unity package layout used in this template. |
 
 ---
 
