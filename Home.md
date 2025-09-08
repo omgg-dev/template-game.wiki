@@ -59,6 +59,8 @@ This wiki contains all the documentation you need to start working with this tem
 
 - [OMGG Main Repository](https://github.com/omgg-dev/OMGG) – Central hub for company documentation and project links.
 - [OMGG Packages](https://github.com/omgg-dev/OMGG/tree/main/Project/Package) – All Unity packages under OMGG.
+- [OMGG Games](https://github.com/omgg-dev/OMGG/tree/main/Project/Game) – All Unity games under OMGG.
+- [OMGG Templates](https://github.com/omgg-dev/OMGG/tree/main/Project/Template) - All templates under OMGG.
 
 ---
 
