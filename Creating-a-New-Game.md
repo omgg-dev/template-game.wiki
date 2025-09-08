@@ -9,7 +9,7 @@ This guide explains how to create a new Unity package repository using the OMGG 
 👉 [omgg-dev/template-package](https://github.com/omgg-dev/template-package)
 2.  On the top right, click **“Use this template”**.
 _📸 Screenshot placeholder:_
-![Use this template screenshot](https://github.com/user-attachments/assets/0f6debe9-50d6-427c-9824-d73e4a3fa6f4)
+![Use this template screenshot](https://github.com/user-attachments/assets/6109195e-ee2d-4000-9d1e-2d1654457fe2)
 3.  You will be redirected to **“Create a new repository”**. Fill in the required fields:
 - **Include all branches** → Leave on off (normally not needed).
 - **Owner** → Select `omgg-dev`.
