@@ -35,22 +35,22 @@ cd REPO_NAME
 
 **3️⃣ Run the Rename Script**
 
-After cloning, run the provided script `rename.ps1` to replace all template references with your package name.
+After cloning, run the provided script `rename.ps1` to replace all template references with your game name.
 
 Example:
 
 ```bash
-./rename.ps1 deck-buildings
+./rename.ps1 Vermines
 ```
 
 This will automatically:
-- Rename `template-package` → `deck-buildings` in workflows.
+- Rename `template-game` → `Vermines` in workflows.
 - Update the Unity project name.
-- Rename the package folder inside `OMGG/Package/PACKAGE_NAME`.
-- Update assembly definitions (`OMGG.PACKAGE_NAME.asmdef`) and all references.
+- Update assembly definitions (`template-game.asmdef`) and all references.
 - Update the `README.md` badges. If the name of the GitHub repository is different from the one entered with the script, manually edit the badges in `README.md`:
   - Workflows Status Badge
   - Commits badge
+- Update the `template-game.ico` & `template-game.iss` for the installer.
 
 📌 **Important:** Always run this step immediately after creating a new repository to avoid conflicts later.
 
@@ -70,7 +70,7 @@ Before opening Unity, you need to configure the repository secrets for CI/CD.
 | `UNITY_EMAIL`    | Unity account email. |
 | `UNITY_PASSWORD` | Unity account password. |
 
-📌 Full explanation available in the [CI/CD Workflows](https://github.com/omgg-dev/template-package/wiki/CI-CD-Workflows) page.
+📌 Full explanation available in the [CI/CD Workflows](https://github.com/omgg-dev/template-game/wiki/CI-CD-Workflows) page.
 
 ⚠ If you don’t know which values to use, contact:
 [@PharaEthan](https://github.com/PharaEthan/) | Lead Developer | [ethan.hernou@gmail.com](mailto:ethan.hernou@gmail.com)
@@ -81,29 +81,26 @@ Before opening Unity, you need to configure the repository secrets for CI/CD.
 
 1.  Launch Unity Hub.
 2.  Add the cloned repository folder as a project.
-3.  Open it with the Unity version specified in the workflow (`package-builder.yaml`).
+3.  Open it with the Unity version specified in the workflow (`game-builder.yaml`).
 
 ---
 
 **6️⃣ Development Workflow**
 
-Once the package is set up, you can start development. Remember to:
+Once the game is set up, you can start development. Remember to:
 - Write your scripts inside the `Scripts/` folder.
-- Add dependencies in the `OMGG.PACKAGE_NAME.asmdef` file if necessary.
+- Add dependencies in the `template-game.asmdef` file if necessary.
 - Create **Editor scripts** in the `Editor/` folder.
 - Store assets in the `Resources/` folder.
 - Add tests in `Tests/EditMode` or `Tests/PlayMode`.
-- Provide a **Demo** folder with a working scene to illustrate package usage.
-
-📌 The **Demo** is mandatory for deployment and documentation purposes.
 
 ---
 
 **7️⃣ Update Documentation**
 
-Every new package repository must include:
+Every new game repository must include:
 
-An updated `README.md` explaining the purpose of the package.
+An updated `README.md` explaining the purpose of the game.
 - A dedicated Wiki (if needed) following the OMGG documentation standards.
 - License files:
   - `LICENSE.md` → General project license.
@@ -127,12 +124,12 @@ If your package requires documentation, you must activate it manually:
 
 ### ✅ Summary
 
-- Create the repo from [template-package](https://github.com/omgg-dev/template-package).
+- Create the repo from [template-game](https://github.com/omgg-dev/template-game).
 - Clone it locally.
 - Run `rename.ps1` to configure everything.
 - Configure **GitHub Actions secrets**.
 - Open in Unity and start development.
-- Add tests + demo.
+- Add tests.
 - Update documentation and licenses.
 
 > Read the summary to make sure you haven't forgotten anything.
