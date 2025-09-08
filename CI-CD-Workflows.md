@@ -124,8 +124,7 @@ build/Installer/template-game.exe
 ---
 
 **Result:**
-![A successful "Export Unity Game" step showing the game build, test result and installer created.
-](https://github.com/user-attachments/assets/c2e45690-5ceb-4371-a43f-27d57007e5fd)
+![A successful "Export Unity Game" step showing the game build, test result and installer created.](https://github.com/user-attachments/assets/1c667cf1-1c53-43c1-9706-19a5c4326c64)
 
 ---
 
