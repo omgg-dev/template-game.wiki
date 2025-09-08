@@ -1,24 +1,24 @@
-# **Creating a New Package**
+# **Creating a New Game**
 
-This guide explains how to create a new Unity package repository using the OMGG template.
+This guide explains how to create a new Unity game repository using the OMGG template.
 
 ---
 
 **1️⃣ Create a Repository from the Template**
 1.  Navigate to the template repository:
-👉 [omgg-dev/template-package](https://github.com/omgg-dev/template-package)
+👉 [omgg-dev/template-game](https://github.com/omgg-dev/template-game)
 2.  On the top right, click **“Use this template”**.
 _📸 Screenshot placeholder:_
 ![Use this template screenshot](https://github.com/user-attachments/assets/6109195e-ee2d-4000-9d1e-2d1654457fe2)
 3.  You will be redirected to **“Create a new repository”**. Fill in the required fields:
 - **Include all branches** → Leave on off (normally not needed).
 - **Owner** → Select `omgg-dev`.
-- **Repository name** → Provide a descriptive name for the new package.
-- **Description** → Short description of the package purpose (Not necessary as long as you update the `README.md` later).
+- **Repository name** → Provide a descriptive name for the new game.
+- **Description** → Short description of the game purpose (Not necessary as long as you update the `README.md` later).
 - **Visibility** → Choose **Public** for now.
 4.  Click **“Create repository”**.
 _📸 Screenshot placeholder:_
-![Create repository screenshot](https://github.com/user-attachments/assets/3869a055-5d2c-4b77-b18f-8555d5f3dc82)
+![Create repository screenshot](https://github.com/user-attachments/assets/50bf5831-955f-4972-b876-e3a05ee021c9)
 
 ---
 
