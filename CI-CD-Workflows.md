@@ -22,21 +22,29 @@ This ensures:
 
 ### 📂 Workflow File
 
-The workflow is defined in:
-
+- **Tester:**
 ```bash
-.github/workflows/game-builder.yml
+.github/workflows/game-tester.yaml
+```
+
+- **Builder:**
+```bash
+.github/workflows/game-builder.yaml
 ```
 
 ---
 
 ### ⚙️ Trigger Conditions
 
-The workflow runs:
-- **Automatically** on push to:
-  - `main` branch
-  - Any branch starting with `experimental/`
-- **Manually** via the _Run workflow_ button in the GitHub Actions tab.
+**Unity Game Tester**
+- Runs automatically on:
+  - Push to `main`
+  - Push to branches starting with `experimental/`
+  - Pull requests
+- Runs manually via _Run workflow_.
+
+**Unity Game Builder**
+- Runs only when `Unity Game Tester` has **completed successfully**.
 
 ---
 
@@ -49,7 +57,7 @@ Before running, the repository must have these secrets set in **Settings → Sec
 | `UNITY_LICENSE` | Unity license file (ULF) contents. |
 | `UNITY_EMAIL` | Unity account email. |
 | `UNITY_PASSWORD` | Unity account password. |
-
+| `GITHUB_TOKEN` | Default Github token (for releases and status updates). |
 
 **⚠ Important:**
 - Keep these secrets up to date.
@@ -61,102 +69,95 @@ Before running, the repository must have these secrets set in **Settings → Sec
 
 ### 📜 Workflow Stages
 
+**Unity Game Tester**
 **1️⃣ License Check**
-- **Runs on:** `ubuntu-latest`
-- **Purpose:**
-  - Fails the workflow if the Unity license is missing.
-  - Compares the current date to the `stopDate` variable to ensure it has not expired.
+- Runs on `ubuntu-latest`.
+- Ensures the license exists and has not expired (`stopDate`).
+
+**2️⃣ Run Unity Tests**
+- Runs on `windows-latest`.
+- Uses `game-ci/unity-test-runner`
+- Outputs:
+  - **Test Results** - Stored as artifact.
+  - **Coverage Reports** - Stored as artifact.
 
 ---
 
-**2️⃣ Repository Cleaning**
-- **Runs on:** `ubuntu-latest`
-- **Purpose:**
-  - Clean the Unity cache and old build artifacts.
+**Unity Game Builder**
+**1️⃣ Cleanup Artifacts**
+- Removes old artifacts (keeps the latest only).
 
----
+**2️⃣ Cleanup Unity Cache**
+- Removes old Unity Library caches (keeps the latest).
 
 **3️⃣ Build Game**
-- **Runs on:** windows-latest
-- **Uses:** `game-ci/unity-builder`
-- **Target Platform:** `StandaloneWindows64` (extendable to other platforms).
-- **Output:** Build folder with ZIP:
+- Runs on `windows-latest`.
+- Uses `game-ci/unity-builder`.
+- Builds `StandaloneWindows64` by default (extendable to OSX, Linux, WebGL, Android, etc.).
+- Output:
 ```bash
-template-game/build/Build-StandaloneWindows64.zip # Example in a windows case.
+build/StandaloneWindows64
 ```
 
----
+**4️⃣ Upload Build Artifacts**
+- Stores build output as `Build-StandaloneWindows64`.
 
-**4️⃣ Artifact Upload (Build)**
-- Uses `actions/upload-artifact` to store the `.zip` build file for download.
-
----
-
-**5️⃣ Test Runner**
-- **Runs on:** `windows-latest`
-- Uses `game-ci/unity-test-runner`
-- Uploads **test results** and **coverage reports** as artifacts.
-
----
-
-**6️⃣ Installer Creation**
-- **Runs on:** `windows-latest`
-- Uses Inno Setup (`.iss` script) to generate an installer:
+**5️⃣ Create Installer**
+- Downloads the build artifact.
+- Uses **Inno Setup** (`template-game.iss`) to generate installer:
 ```bash
 build/Installer/template-game.exe
 ```
+- Uploads installer artifact.
+
+**6️⃣ Release Generation**
+- Extracts version number from commit message (`release-x.y.z`).
+- Downloads build + installer artifacts.
+- Packages the build into `Release.zip`.
+- Publishes Github release with:
+  - `Release.zip`
+  - Installer`.exe`
 
 ---
 
-**7️⃣ Artifact Upload (Installer)**
-- Uploads the installer as a workflow artifact.
+### 📥 Downloading Artifacts
 
----
+To access test results, builds, or installers:
+1.  Go to the **Actions** tab in the repository.
+2.  Select the latest successful run of either workflow.
+3.  Scroll to the **Artifacts** section.
+4.  Download:
+    - `Test Results` and `Coverage` (from **Tester**)
+    - `Build ZIP` and `Installer` (from **Builder**)
 
-**8️⃣ Release Generation**
-- Downloads build and installer artifacts.
-- Creates a ZIP of the build folder.
-- Creates a GitHub release containing:
-  - Build ZIP
-  - Installer executable
-
----
-
-**Result:**
-![A successful "Export Unity Game" step showing the game build, test result and installer created.](https://github.com/user-attachments/assets/1c667cf1-1c53-43c1-9706-19a5c4326c64)
+!["Artifacts" section in the Actions run page.](https://github.com/user-attachments/assets/f2ba219c-e831-4982-8337-319e780c319f)
+![Test result preview in the Actions run page.](https://github.com/user-attachments/assets/610870cd-4a66-44d0-b05d-5b34537c6f7a)
 
 ---
 
 ### 🛠 Customization
 
-- **Unity version** → Change `unityVersion` in the workflow file.
-- **Docker image** → Update `dockerImage` to match your Unity version (source: [docker unity-ci](https://hub.docker.com/r/unityci/editor/tags)).
+- **Unity version** → Change `unityVersion` in both workflows.
+- **Docker image (for tests)** → Update `dockerImage` in `game-tester.yaml` to match your Unity version (source: [docker unity-ci](https://hub.docker.com/r/unityci/editor/tags)).
 - **Project path** → Change `projectPath` to your Unity project folder (automatically changed when using `rename.ps1` renaming project script).
-- **License expiration** → Update `stopDate` after renewing your Unity license.
-
-### 📥 Downloading Artifacts
-
-1.  Go to the **Actions** tab in the repository.
-2.  Select the latest successful run of **Export Unity Game**.
-3.  Scroll to the **Artifacts** section.
-4.  Download:
-    - **Build ZIP**
-    - **Coverage Results**
-    - **Installer executable**
-
-!["Artifacts" section in the Actions run page.](https://github.com/user-attachments/assets/5445ee4a-c300-4943-89e2-514c66b61042)
+- **License expiration** → Update `stopDate` in `game-tester.yaml` after renewing your Unity license.
+- **Target platforms** → Add more under the `matrix` section in both workflows.
 
 ---
 
 ### 📌 Notes
 
-- If the license expires, the build will fail until the `UNITY_LICENSE` secret is updated.
-- Always keep the Unity version aligned with OMGG’s development environment.
-- If you add more platforms, update the **matrix** section in `buildGame` & `testRunner`.
+- If tests fail, **build will not run**.
+- Releases require commit message like:
+```bash
+release-1.0.5
+```
+- Only the most recent artifacts and caches are kept to save space.
+- Unity environment must stay aligned with OMGG's dev machines.
 
 ---
 
 ### 📞 Need Help?
 
-If you encounter any issues with this GitHub Action, **do not hesitate to contact:**
+If you encounter any issues with this CI/CD setup, **do not hesitate to contact:**
 - [@PharaEthan](https://github.com/PharaEthan/) | Lead Developer | [ethan.hernou@gmail.com](mailto:ethan.hernou@gmail.com)
