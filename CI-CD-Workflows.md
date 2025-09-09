@@ -1,4 +1,4 @@
-![A successful "Unity Game Tester" step showing the Test Result summary file created.](https://github.com/user-attachments/assets/486038c0-a029-49d9-8315-843f86e16995)
+![A successful "Unity Game Tester" step showing the Test Result summary and Code Coverage files created.](https://github.com/user-attachments/assets/486038c0-a029-49d9-8315-843f86e16995)
 
 # **CI/CD Workflows**
 
