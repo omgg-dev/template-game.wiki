@@ -3,22 +3,20 @@
 
 # **CI/CD Workflows**
 
-This page explains the **Continuous Integration / Continuous Deployment (CI/CD)** setup used in this template to build and export Unity games automatically.
+This page explains the **Continuous Integration / Continuous Deployment (CI/CD)** setup used in this template to automatically test, build and release Unity games.
 
 ---
 
 ### 🎯 Purpose
 
-The CI/CD workflow automates:
-1.  **Repository Cleanup** – Deletes old artifacts and Unity cache to reduce repository size.
-2.  **License Validation** – Ensures the Unity license is valid before building.
-3.  **Automated Game Building** – Uses game-ci/unity-builder to export the game as a folder with an executable.
-4.  **Artifact Storage (Build)** – Makes the built game available for download in the workflow artifacts.
-5.  **Automated Test Running** – Runs unit tests to verify project stability.
-6.  **Artifact Storage (Tests)** – Stores test results and coverage reports.
-7.  **Installer Creation** – Builds an installer for the game (currently Windows with Inno Setup).
-8.  **Artifact Storage (Installer)** – Makes the installer available for download.
-9.  **Release Generation** – Creates a GitHub release including both the build ZIP and installer.
+The CI/CD system is split into **two workflows**:
+1.  **Unity Game Tester** - Validates the Unity license, runs automated tests, and uploads results/coverage.
+2.  **Unity Game Builder** - Runs only if tests succeed, cleans up artifacts and caches, builds the game, generates an installer, and creates a Github release.
+
+This ensures:
+- ✅ Only games that **pass tests** are built and released.
+- ✅ Repository size is controlled via cleanup steps.
+- ✅ Releases are fully automated (ZIP + installer).
 
 ---
 
