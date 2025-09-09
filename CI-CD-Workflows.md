@@ -1,4 +1,4 @@
-![A processing "Export Unity Game" step.](https://github.com/user-attachments/assets/1c667cf1-1c53-43c1-9706-19a5c4326c64)
+![A successful "Unity Game Tester" step showing the Test Result summary file created.](https://github.com/user-attachments/assets/486038c0-a029-49d9-8315-843f86e16995)
 
 # **CI/CD Workflows**
 
